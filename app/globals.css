@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.landing-glass-capsule {
+  background-color: rgb(10 25 37 / 15%);
+  background-image: linear-gradient(
+    180deg,
+    rgb(238 248 255 / 13%) 0%,
+    transparent 28% 72%,
+    rgb(210 233 249 / 9%) 100%
+  );
+  box-shadow:
+    0 6px 16px rgb(2 12 23 / 24%),
+    inset 0 2px 5px rgb(246 252 255 / 20%),
+    inset 0 -2px 4px rgb(5 18 31 / 22%);
+  backdrop-filter: blur(6px) saturate(1.05);
+  text-shadow: 0 1px 3px rgb(4 13 23 / 88%);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.landing-glass-capsule::before {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 7% 6%, rgb(255 255 255 / 95%), transparent 37%),
+    radial-gradient(ellipse at 95% 10%, rgb(248 253 255 / 88%), transparent 32%),
+    radial-gradient(ellipse at 91% 100%, rgb(238 249 255 / 60%), transparent 32%),
+    linear-gradient(
+      180deg,
+      rgb(242 250 255 / 68%),
+      rgb(218 239 252 / 20%) 55%,
+      rgb(237 247 255 / 44%)
+    );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  content: "";
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.landing-glass-capsule:hover {
+  background-color: rgb(65 133 170 / 35%);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.landing-glass-capsule:focus-visible {
+  outline-color: #d7f4ff;
+  box-shadow:
+    0 0 0 2px rgb(4 16 30 / 80%),
+    0 6px 16px rgb(2 12 23 / 24%),
+    inset 0 2px 5px rgb(246 252 255 / 20%);
+}
+
+.landing-glass-capsule.hero-shop-card:not(:hover):not(:focus-visible) {
+  background-color: transparent;
+  background-image: none;
 }
